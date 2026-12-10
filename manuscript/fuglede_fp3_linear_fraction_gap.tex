@@ -1,0 +1,967 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A Linear-Fraction Cardinality Gap for Spectral Sets in F\string_p\string^3},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.3em}
+\setcounter{secnumdepth}{1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\title{A Linear-Fraction Cardinality Gap for Spectral Sets in $\mathbb{F}_p^3$}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p$ be an odd prime. We prove that a spectral subset of $\F_p^3$ of size
+$kp$, with $2\le k<p$, satisfies $p-k>p/9$. This excludes a fixed
+fraction of the cardinalities below $p^2$ left by the elementary tiling
+reductions. A variance estimate for the difference directions of a spectrum
+forces polynomial moments of the spectral set to vanish. The holes in an
+injective planar projection inherit these moments. We prove that a
+sufficiently sparse planar set with such moment vanishing is a union of
+parallel lines. At the other end of the cardinality range, a cyclotomic
+valuation estimate bounds the first nonzero moment degree when $k=o(p)$.
+\end{abstract}
+
+\section{Introduction}
+
+Put $G=\F_p^3$ and $\zeta=\exp(2\pi i/p)$. A nonempty set $S\subset G$
+is \emph{spectral} if the characters $x\mapsto\zeta^{a\cdot x}$ for
+$a$ in some set $A\subset G$ form an orthogonal basis of $\mathbb C^S$.
+We call $(S,A)$ a spectral pair. A set $S$ \emph{tiles} $G$ if there is
+a set $T$ for which every element of $G$ has a unique representation
+as $s+t$ with $s\in S$ and $t\in T$.
+
+Fuglede formulated the relation between spectrality and translational
+tiling in Euclidean space \cite{Fuglede}. Tao used finite-field
+constructions to produce Euclidean counterexamples \cite{Tao}. Over prime
+fields the equivalence holds in dimension two \cite{IMP}, while in
+dimension four there are spectral sets of size $2p$ for every odd prime
+\cite{Aten,FergusonSothanaphan}. In dimension three every tile is
+spectral, and the converse reduces to excluding spectral sets of size
+$kp$ with $2\le k<p$ \cite{Aten}. The conjecture holds for $p=3$
+\cite{Aten}, for $p=5$ \cite{Birklbauer,Fallon}, and for $p=7$
+\cite{Fallon}. Ferguson and Iosevich prove the $p=11$ case using
+geometric arguments and finite computations \cite{FergusonIosevich}.
+
+\begin{theorem}[Cardinality gap]\label{thm:gap}
+For every odd prime $p$, a spectral pair in $\F_p^3$ of size $kp$, with
+$2\le k<p$, satisfies
+\[
+                         p-k>\frac p9 .
+\]
+In particular, no spectral set has cardinality in $[8p^2/9,p^2)$.
+\end{theorem}
+
+Malikiosis's linear programming bound gives $p-k>(p-1)/\sqrt p$ by
+integrality \cite[Theorem~1.4]{Malikiosis}. Averaging the weighted incidence identity of
+\cite[proof of Proposition~8.6]{FergusonIosevich} between the two sets
+introduces a factor $\sqrt p$ from the nonconstant polarity eigenvalues.
+For $k\ge8p/9$, the variance of the difference counts forces $A-A$
+to meet more than seven eighths of all directions. Equidistribution
+then annihilates the polynomial moments of $S$ through degree $7p/8$.
+
+This information becomes more restrictive after projection. Along a
+direction missed by $S-S$, the image of $S$ in the quotient plane
+occupies $kp$ distinct points. The remaining $(p-k)p$ points satisfy
+the same moment equations. The following theorem determines their
+geometry. All sums in its hypothesis are taken in $\F_p$.
+
+\begin{theorem}[Planar moment inverse theorem]\label{thm:inverse}
+Let $U\subset\F_p^2$ have size $n>0$, and let $1\le D\le p-1$ be an
+integer. Suppose $\sum_{x\in U} f(x)=0$ for every polynomial over
+$\F_p$ of total degree less than $D$. If either
+\[
+ \text{\rm(i)}\quad n\le p^2/9,\quad D>7p/8,
+ \qquad\text{or}\qquad
+ \text{\rm(ii)}\quad D>p/2+2\sqrt{2n},
+\]
+then $U$ is a union of full parallel affine lines.
+\end{theorem}
+
+Parallel lines give the basic example. The restriction of a polynomial
+of degree less than $p-1$ to a line has sum zero. To prove the converse
+under the stated hypotheses, we bound the degree of a minimal curve
+containing $U$. Moment vanishing forces each component to carry many
+points belonging to that component alone. For a nonlinear component this
+conflicts with a bound from intersection with its Frobenius tangents.
+The application to spectral pairs needs an additional observation. The
+parallel-line conclusion in sufficiently many quotients would leave
+only two kinds of plane profile in three dimensions, which a congruence
+on every pencil of planes precludes.
+
+The second range of Theorem~\ref{thm:inverse} also applies to the
+occupied points in a projection when $k$ is small. In
+Section~\ref{sec:arithmetic} we combine it with the arithmetic of the
+one-dimensional Fourier coefficients. For $k=o(p)$ the first nonzero
+moment degree of either member is at most $(p-1)/2+(1+o(1))k$.
+For $k=2$ the upper bound is $(p+1)/2$ once $p\ge577$.
+
+\section{Spectral pairs and plane profiles}\label{sec:geometry}
+
+For $u\ne0$, define
+\[
+ n_{S,u}(t)=|\{x\in S:u\cdot x=t\}|,\qquad
+ \widehat{\one_S}(u)=\sum_{x\in S}\zeta^{u\cdot x}.
+\]
+The minimal polynomial $1+X+\cdots+X^{p-1}$ of $\zeta$ shows that
+$\widehat{\one_S}(u)=0$ precisely when the $p$ entries of $n_{S,u}$ are
+equal. Multiplying $u$ by a nonzero scalar permutes these entries. We
+write $Z_S$ for the projective directions with uniform profile, $B_S$
+for its complement in $\PP^2(\F_p)$, and $D(S)$ for the directions of
+nonzero differences in $S-S$. The square matrix
+$H=(\zeta^{a\cdot x})_{a\in A,x\in S}$ of a spectral pair satisfies
+$HH^*=|S|I$. Consequently $H^*H=|S|I$ as well, and
+\[
+                    D(A)\subset Z_S,\qquad D(S)\subset Z_A .
+\]
+
+\paragraph{The boundary cardinalities.}
+We recall the reduction of \cite{Aten}. For a tiling $S+T=G$ with
+unique representations, $|S||T|=p^3$ and
+$\widehat{\one_S}(u)\widehat{\one_T}(u)=0$ at every $u\ne0$.
+Singletons and $G$ itself are spectral. If $|S|=p$, the nonconstant
+function $\one_T$ has a nonzero Fourier coefficient at some $u\ne0$.
+All nonzero multiples of $u$ are Fourier zeros of $S$, so the line
+$\langle u\rangle$ is a spectrum. If $|S|=p^2$, take a difference
+$v\ne0$ in $T-T$. For every $0\ne u\in v^\perp$ the functional
+$u\cdot x$ repeats a value on the $p$ points of $T$. It follows that
+$\widehat{\one_T}(u)\ne0$ and that $v^\perp$ is a spectrum for $S$.
+
+Conversely, any spectral set with more than one point has a Fourier
+zero, so its cardinality is divisible by $p$. If $p^2<|S|<p^3$,
+every direction is determined by $S$, since it has just $p^2$ parallel
+affine lines. Fourier inversion would then make $\one_A$ constant,
+which is impossible for a nonempty proper subset. If $|S|=p^2$, the
+same argument gives a direction missed by $S$. The set meets each
+parallel line in one point and tiles with the corresponding linear
+line. If $|S|=p$, a difference $u\ne0$ of $A$ makes $S$ a transversal
+to the planes $u\cdot x=t$, so it tiles with $u^\perp$. This proves the
+reduction, including the case $p=2$ where no intermediate multiple
+occurs.
+
+For the rest of the three-dimensional argument let $(S,A)$ have size
+$N=kp$ with $2\le k<p$. Set
+\[
+                 g=p-k,\quad h=\min(k,g),\quad Q=p^2+p+1.
+\]
+We may interchange the two members throughout. A set of projective
+points is \emph{blocking} if it meets each projective line.
+
+\paragraph{Blocking and the plane cap.}
+For a two-dimensional linear subspace $W\subset G$ some coset of $W$
+contains two points of $A$, since $N>p$. Thus $D(A)$, and hence $Z_S$,
+is blocking. If $Z_S$ contained $\PP(W)$, the counts of $S$ on cosets
+of $W^\perp$ would have all nonconstant Fourier coefficients zero in
+$G/W^\perp$. Their constant value would be $N/p^2=k/p$, an
+impossibility. Hence $B_S$ is blocking and contains no projective line.
+For comparison, Blokhuis's theorem gives $|B_S|\ge3(p+1)/2$ for such
+a blocking set \cite{Blokhuis}. If an affine plane contained more than
+$p$ points of $S$, those points would determine every direction in its
+direction plane. This would place a full projective line in $Z_A$.
+In particular $0\le n_{S,u}(t)\le p$. These plane and line-direction
+reductions also appear in \cite[Lemma~8.2]{FergusonIosevich}.
+
+\paragraph{Weighted incidence.}
+Let $L_{vu}=\one_{\{v\cdot u=0\}}$ on the $Q$ projective directions.
+Define the plane energy and the ordered difference count by
+\[
+ e_S(u)=\sum_t(n_{S,u}(t)-k)^2,\qquad
+ C_S(v)=|\{(x,y)\in S^2:x\ne y,\ x-y\in\langle v\rangle\}|.
+\]
+The support of $e_S$ is $B_S$, and the support of $C_S$ is $D(S)$.
+With $M=Ng$, the incidence identities are
+\begin{equation}\label{eq:incidence}
+\begin{gathered}
+  0\le e_S\le M,\qquad
+  \sum_u e_S(u)=N(p^2-k),\qquad \sum_v C_S(v)=N(N-1),\\
+  (Le_S)(v)=M+pC_S(v).
+\end{gathered}
+\end{equation}
+The last identity is the ordered-pair normalization of the polarity
+identity in \cite[proof of Proposition~8.6]{FergusonIosevich}.
+Indeed, $\sum_t n_{S,u}(t)^2$ counts ordered pairs whose difference is
+perpendicular to $u$. Each nonzero difference has $p+1$ perpendicular
+projective normals, and the zero difference has $Q$. Subtracting
+$Qpk^2$ gives the total energy. Restricting the sum to $u\perp v$,
+a nonzero difference parallel to $v$ is counted $p+1$ times and every
+other nonzero difference once. The uncentered sum is
+$N^2+p(N+C_S(v))$. Subtracting $(p+1)pk^2$ proves the identity.
+Finally $n_{S,u}(t)^2\le p\,n_{S,u}(t)$ gives the upper bound $M$,
+with equality exactly when the profile has entries in $\{0,p\}$.
+
+\paragraph{An intermediate profile in every spectral pair.}
+If $\ell$ is an affine line of direction $v$ and $m_\ell=|S\cap\ell|$,
+the $p+1$ planes through it count points off $\ell$ once. Thus
+\begin{equation}\label{eq:pencil}
+                   \sum_{H\supset\ell}|H\cap S|=N+p\,m_\ell .
+\end{equation}
+Their normals form $K_v=\PP(v^\perp)$. Some normal belongs to $Z_S$,
+and its plane has $k$ points. The other planes have at most $p$ each.
+It follows that $m_\ell\le k$ and $N+p\,m_\ell\le k+p^2$.
+Integrality yields $m_\ell\le g$, whence $m_\ell\le h$. In particular
+$h\ge2$. The $N-1$ chords from a fixed point then give
+$|D(S)|\ge\lceil(N-1)/(h-1)\rceil$.
+
+Suppose now that every profile were uniform or had entries in $\{0,p\}$.
+Reduction of \eqref{eq:pencil} would give, for every $v$,
+\begin{equation}\label{eq:pencilcongruence}
+             k\,|K_v\cap Z_S|\equiv0\pmod p .
+\end{equation}
+Both $Z_S$ and $B_S$ meet $K_v$. Since $p\nmid k$, it would follow
+that $|K_v\cap Z_S|=p$ and $|K_v\cap B_S|=1$ for every $v$. A
+blocking set has at least two points, and their joining line contradicts
+the latter equality. Thus $S$ has a nonuniform profile with at least
+one entry strictly between $0$ and $p$.
+
+\paragraph{The square-root gap from both plane energies.}
+Put
+$w_S=e_S/M$, so $0\le w_S\le1$ and
+$\sum w_S=W=(p^2-k)/g$. At every $v\in B_S$, spectrality gives
+$C_A(v)=0$, so $(Lw_A)(v)=1$. In particular
+\[
+                         w_S^{\mathsf T} Lw_A=W .
+\]
+The projective plane identities $L^2=pI+J$ and
+$L\one=(p+1)\one$ follow by counting common incident lines, where $J$
+is the all-ones matrix. On the orthogonal complement of the constants
+$L$ therefore has operator norm $\sqrt p$. Subtracting the mean
+$W/Q$ from both weight vectors and using $\sum w_S^2,\sum w_A^2\le W$
+gives
+\[
+ \frac{(p+1)W^2}{Q}-W\le\sqrt p\left(W-\frac{W^2}{Q}\right).
+\]
+Substitution yields $pk-1\le\sqrt p\,((p+1)g-(p-1))$, or
+$g\ge(p-1)/\sqrt p$. The right side is irrational, recovering the
+strict bound of Malikiosis \cite{Malikiosis}. A single energy gives the
+weaker support estimate $|B_S|\ge\lceil W\rceil$.
+
+\section{Vanishing moments from difference directions}\label{sec:moments}
+
+For $1\le r\le p-2$ consider the homogeneous moment polynomial
+\[
+                     P_{S,r}(u)=\sum_{x\in S}(u\cdot x)^r
+                     \quad\text{in }\F_p[u_1,u_2,u_3].
+\]
+It vanishes on $Z_S$, since $\sum_{t\in\F_p}t^r=0$. Projection
+polynomials for planar sets have also been used to study directions
+of equidistribution \cite{KissSomlai}. Here the least degree for
+which the moment polynomial is nonzero measures the simultaneous
+vanishing of all mixed moments.
+
+\begin{lemma}\label{lem:momentdegree}
+There is a least $d=d_S$ with $P_{S,d}\ne0$ and $d\le p-2$. It
+satisfies
+\[
+ 3\le d\le p-1-\left\lceil\frac{p}{2h+1}\right\rceil,\qquad
+ |Z_S|\le dp,\qquad |B_S|\ge p(p+1-d)+1.
+\]
+Moreover,
+\begin{equation}\label{eq:mixed}
+        \sum_{x\in S}f(x)=0\quad\text{in }\F_p
+        \qquad\text{for every polynomial }f\text{ of total degree }<d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $u$ and interpolate the residues of $n_{S,u}(t)$ by
+$f_u(T)=\sum_{i=0}^{p-1}c_iT^i$. The power sums of $\F_p$ give
+$c_{p-1}=-\sum_t n_{S,u}(t)=0$ and
+\[
+                    P_{S,r}(u)=-c_{p-1-r}\qquad (1\le r\le p-2).
+\]
+If all these moments vanish at $u$, the residues are constant.
+A nonzero constant forces all counts to equal $k$, by the plane cap.
+The residue zero gives a profile in $\{0,p\}$. By
+\eqref{eq:pencilcongruence}, some direction has neither profile, so $d$ exists. In degrees less than $p$, a
+polynomial in three variables vanishing on all of $\F_p^3$ is zero,
+as follows by successive univariate interpolation. In the expansion of
+$P_{S,r}$ all multinomial coefficients are units. Its coefficients
+therefore give the vanishing of every mixed moment of degree $r<d$.
+The constant moment is $kp=0$ in the field, proving \eqref{eq:mixed}.
+
+The cases $p=2,3$ have no such pair, by the boundary reduction and
+$h\ge2$. Translate $A$ to contain the origin. The plane cap and $N>p$
+imply that $A$ spans $G$. A linear form vanishing on $D(A)$ vanishes
+on this spanning set. If a quadratic form vanishes on $D(A)$, it
+vanishes on $A$ and on all $a-b$ with $a,b\in A$. Its polar form
+vanishes on $A\times A$, hence on $G\times G$. Since $p$ is odd the
+quadratic form is zero. Applying these observations to $P_{S,1}$ and
+$P_{S,2}$ proves $d\ge3$.
+
+Choose $u$ with $P_{S,d}(u)\ne0$. The degree of $f_u$ is exactly
+$j=p-1-d\ge1$. Each residue has at most $j$ preimages under $f_u$ or
+$-f_u$. In either of the two lists of nonnegative integers
+$n_{S,u}(t)$ and $p-n_{S,u}(t)$, the $i$th entry in increasing
+order, starting at index $0$, is thus at least $\lfloor i/j\rfloor$.
+Write $p=aj+b$, $0\le b<j$. Taking the smaller total of the two lists
+gives
+\[
+ ph\ \ge\ j\binom a2+ab
+     =\tfrac12\bigl(p^2/j-p+b(1-b/j)\bigr).
+\]
+It follows that $j\ge\lceil p/(2h+1)\rceil$. In the endpoint $j=1$
+the residues form a permutation. Only the entry at residue zero can be
+represented by either $0$ or $p$, so $2k=p-1$ or $p+1$ in that case.
+
+The zero set of $P_{S,d}$ contains $Z_S$. If there is an
+$\F_p$-line factor, at most $p$ points on that projective line belong
+to $Z_S$, since $B_S$ meets it. Off the line, the remaining polynomial
+has degree at most $d-1$ on an affine plane and thus at most $(d-1)p$
+zeros. For this last bound, a polynomial of degree $e$ with degree
+$b$ in its second variable has at most $e-b$ exceptional first
+coordinates at which the leading coefficient vanishes, and at most
+$b$ zeros on each other fiber. If there is no $\F_p$-line factor,
+the restriction to each rational line has at most $d$ zeros. Counting
+on the $p+1$ lines through one rational zero bounds the total by
+$1+(p+1)(d-1)\le dp$. This proves the claims on $Z_S$ and $B_S$.
+\end{proof}
+
+\begin{lemma}[Variance over projective directions]\label{lem:variance}
+Let expectation be uniform on $\PP^2(\F_p)$. For either member $A$ of
+the pair, put $\mu=N(N-1)/Q$ and $\bar e=N(p^2-k)/Q$. Then
+\begin{equation}\label{eq:variance}
+ \Var C_A=\frac1p\Var e_A,\qquad
+ \frac{\Var C_A}{\mu^2}
+ \le\frac{(p^2-k)((g-1)p+g+1)}{(kp-1)^2}.
+\end{equation}
+If $g\le p/9$, then $|D(A)|/Q\ge64/73$ and $d_S>7p/8$.
+\end{lemma}
+
+\begin{proof}
+The means of $C_A$ and $e_A$ are $\mu$ and $\bar e$ by
+\eqref{eq:incidence}. Centering the polarity identity gives
+$L(e_A-\bar e\one)=p(C_A-\mu\one)$. Squaring norms and using
+$L^2=pI+J$ proves the equality in \eqref{eq:variance}. The upper
+bound follows from $\Var e_A\le\bar e(M-\bar e)$ and substitution.
+This calculation applies for every $2\le k<p$.
+
+Suppose $g\le p/9$. Then $k\ge8p/9$, and $k^2\ge2p$ since $g\ge1$
+implies $p\ge11$. We have $(g-1)p+g+1\le gp$ and
+$k^2(p^2-k)\le(kp-1)^2$. The right side of \eqref{eq:variance} is
+therefore at most $pg/k^2\le9/64$. Cauchy--Schwarz on the support of
+$C_A$ now gives
+\begin{equation}\label{eq:largedegree}
+ \frac{|D(A)|}{Q}\ \ge\ \frac{\mu^2}{\mu^2+\Var C_A}
+       \ \ge\ \frac{64}{73}\ >\ \frac78 .
+\end{equation}
+Since $D(A)\subset Z_S$ and $|Z_S|\le p d_S$, this yields
+$d_S>7Q/(8p)>7p/8$.
+\end{proof}
+
+\section{A planar set with vanishing moments}\label{sec:planar}
+
+We prove Theorem~\ref{thm:inverse}. Work over $K=\overline{\F}_p$.
+Linearity extends the given moment equations to polynomials over $K$.
+In particular, a polynomial nonzero at one point of $U$ and zero at
+all its other points must have degree at least $D$. We use this
+observation twice, first to control the components of a curve through
+$U$, and then to recover the points on its line components.
+
+\paragraph{A curve of least degree.}
+Let $R$ be the least degree of a nonzero polynomial vanishing on $U$.
+Homogenize a polynomial of degree $R$ and factor over $K$. By
+minimality it has distinct irreducible components $F_i$ of degrees
+$r_i$, none equal to the line at infinity. Each component contains
+a point of $U$ lying on no other component, since otherwise deleting
+it would give a smaller degree. Call these points the private points
+of the component, and denote their number by $n_i$.
+
+In case (i), put $m=\lfloor p/3\rfloor$. If $R>m$, evaluation of all
+polynomials of degree at most $m$ is injective into $K^U$. Its image
+is totally isotropic for the nondegenerate bilinear form
+$(a,b)\mapsto\sum_{x\in U}a_x b_x$, since $2m<D$. Hence
+$n\ge2\binom{m+2}{2}>p^2/9$, contrary to (i). Thus $R\le p/3$.
+In case (ii), the polynomials of degree at most $\lfloor\sqrt{2n}\rfloor$
+have dimension greater than $n$, so $R\le\sqrt{2n}$. In both cases
+$R<p$, $D>p/2+R$, and $s=D-R+1\ge r_i-1$ for every $i$.
+
+\paragraph{A lower bound on private points.}
+The moment condition implies the Cayley--Bacharach property in degree
+$D-1$, meaning that a form vanishing on all but one point of $U$
+vanishes on all of $U$. For a component of degree $r=r_i$ we claim that
+\begin{equation}\label{eq:private}
+                      n_i\ge \frac{r(2s-r+3)}2 .
+\end{equation}
+The right side is the dimension of homogeneous forms of degree $s$
+modulo multiples of $F_i$, by counting monomials and using $s\ge r-1$.
+If the claim failed, there would be a form $H$ of degree $s$ vanishing
+at all the private points with $F_i\nmid H$. Their projective
+intersection $V(F_i,H)$ is finite. We show that within this
+intersection any given point $P$ can be separated from the other
+distinct points by a form of degree at most $r+s-2$.
+
+Choose a line with equation $\ell$ avoiding the entire intersection.
+On that line the restrictions of $F_i$ and $H$ are relatively prime
+binary forms of degrees $r,s$. In degree $t\ge r+s-1$ their multiples
+span all binary forms. Indeed, the kernel of the map
+$(a,b)\mapsto aF_i|_\ell+bH|_\ell$ consists of the multiples of
+$(H|_\ell,-F_i|_\ell)$, and the dimension of the image is $t+1$.
+Here each coefficient space of negative degree has dimension zero.
+Lifting the coefficients from the line, any plane form $T$ of degree
+$t$ can consequently be written
+\[
+                           T=A F_i+B H+\ell T_1 .
+\]
+Start with a separator of high degree, obtained by multiplying a line
+through each other distinct point and avoiding $P$, together with
+powers of $\ell$ if needed. At intersection points $T=\ell T_1$, so
+$T_1$ also separates $P$. Descending in degree gives the assertion
+even when some intersections have multiplicity.
+
+Apply this construction to a private point of $F_i$. Multiplying its
+separator by all other component equations gives a polynomial that
+isolates just that point of $U$ and has degree at most
+$(r+s-2)+(R-r)=D-1$. Dehomogenizing in the original affine chart
+contradicts the moment condition and proves \eqref{eq:private}.
+
+\paragraph{An upper bound on nonlinear components.}
+Let $F$ be the affine equation of an irreducible component of degree
+$2\le r<p$. We prove
+\begin{equation}\label{eq:frob}
+                  |V(F)\cap\F_p^2|\le\frac{r(p+r-1)}2 .
+\end{equation}
+The proof uses the Frobenius tangent construction familiar from
+St\"ohr--Voloch theory \cite{StohrVoloch}. The coefficients of $F$
+may lie in $K$. Intersect $F$ with
+\[
+                  G_F=(X^p-X)F_X+(Y^p-Y)F_Y .
+\]
+We first show $F\nmid G_F$. Interchanging $X$ and $Y$ if necessary,
+$F_Y$ is nonzero in the function field of the curve. Indeed $r<p$,
+and a nonzero partial derivative of $F$ has degree less than $r$.
+The coordinate $X$ is separating, and differentiation with respect to
+$X$ gives $Y'=-F_X/F_Y$. If $F\mid G_F$, then
+$Y^p-Y=(X^p-X)Y'$. Differentiation yields $(X^p-X)Y''=0$ and hence
+$Y''=0$. At a smooth affine point with $F_Y\ne0$, use $X-X_0$ as
+local parameter. In the power series of $Y$ a term of degree $j$
+with $j(j-1)\ne0$ in $K$ must vanish. All terms beyond the linear
+one therefore have degree at least $p$. Substitution of the tangent
+line in $F$ gives a polynomial with a zero of order at least $p$.
+It has degree at most $r<p$ and is nonzero since the curve is
+irreducible and nonlinear. This contradiction proves $F\nmid G_F$.
+
+Every affine $\F_p$-point of $F$ also lies on $G_F$. At such a point
+the linear part of $G_F$ is minus the linear part of $F$, since
+$X^p-X$ and $Y^p-Y$ have linear parts $-(X-X_0)$ and $-(Y-Y_0)$.
+Thus the intersection contributes at least two at every rational
+point, including a singular point. Here is the elementary B\'ezout
+count in this setting. Write $t=\deg G_F\le p+r-1$. For the coprime
+homogenizations of degrees $r,t$, the space of forms of high degree
+$M_0$ modulo their ideal has dimension $rt$. Indeed, if
+$H(j)=\binom{j+2}{2}$, its dimension is
+$H(M_0)-H(M_0-r)-H(M_0-t)+H(M_0-r-t)=rt$, since each relation
+between the two generators is a multiple of their basic relation.
+At each affine rational intersection $P$, choose a nonzero direction
+annihilating both linear parts. Evaluation and the derivative in that
+direction annihilate the ideal in the affine chart. These two
+functionals per point are independent in high degree. To see this,
+square a polynomial equal to one at $P$ and zero at the other
+rational intersections. It has value one at $P$ and zero first jets
+at the others. Multiplying it by a linear function with value zero
+and chosen derivative one at $P$ supplies the second independent jet
+there. Homogenize to a common degree using the line at infinity. Hence
+$2|V(F)\cap\F_p^2|\le rt$, proving \eqref{eq:frob}.
+
+\paragraph{Eliminating nonlinear components.}
+Comparing \eqref{eq:private} and \eqref{eq:frob}, a nonlinear
+component of degree $r_i$ would require
+\begin{equation}\label{eq:nonlinear}
+                         R+r_i\ge D-p/2+3 .
+\end{equation}
+In case (ii), $R+r_i\le2\sqrt{2n}<D-p/2$, which rules this out.
+In case (i), \eqref{eq:nonlinear} would force $R>3p/16$. Summing
+\eqref{eq:private} over the disjoint sets of private points gives
+\[
+ n\ge R(D-R+5/2)-\tfrac12\sum_i r_i^2
+    \ge R(D-3R/2+5/2).
+\]
+On $3/16\le x\le1/3$, the minimum of the concave function
+$x(7/8-3x/2)$ is $57/512>1/9$. Taking $x=R/p$ contradicts
+$n\le p^2/9$. All components in either case are lines.
+
+\paragraph{Recovering the full lines.}
+Each line has at least $D-R+2$ private points by \eqref{eq:private}.
+In particular it contains at least two $\F_p$-points and is defined
+over $\F_p$. On $\F_p^2$ subtract the indicator of each full affine
+line from $\one_U$, and write $b$ for the resulting $\F_p$-valued
+function. Its moments of degree less than $D$ vanish, since $D\le p-1$
+and a full line annihilates these degrees.
+
+On any chosen line, at most $p-(D-R+2)$ points away from crossings
+can support $b$. To isolate one such point among $\supp b$, multiply
+the equations of all $R-1$ other lines by a univariate separator
+along the chosen line. The latter is a polynomial in an affine
+coordinate on that line with one linear factor for each other
+noncrossing support point there. The product has degree at most
+$R-2+p-(D-R+2)<D$, since $D>p/2+R$. Its pairing with $b$ would
+be nonzero. Thus $b$ is supported on crossings. An affine crossing
+$P$ is isolated among crossings by the product of the lines not
+through $P$. Indeed, any other crossing lies on a chosen line
+missing $P$, since two points have only one common line. This product
+also has degree less than $D$, so $b=0$. At an affine crossing the
+number of lines through it would be between $2$ and $R<p$, incompatible
+with an indicator modulo $p$. The full affine lines are therefore
+parallel and their union is $U$. This proves Theorem~\ref{thm:inverse}.
+
+\paragraph{Why the field is prime.}
+The derivative argument gives tangent contact at least the
+characteristic. Both conclusions of Theorem~\ref{thm:inverse} can in
+fact fail with a prime power in place of $p$. Let $q=r^2$, where $r$
+is a prime power, and consider the affine Hermitian curve
+\[
+                      U=\{(x,y)\in\F_q^2:y^r+y=x^{r+1}\}.
+\]
+The trace has fibers of size $r$ and $x^{r+1}\in\F_r$, so
+$|U|=qr$. No line is contained in $U$. A vertical line meets it in
+$r$ points, and substituting $y=ax+b$ gives a nonzero polynomial of
+degree $r+1<q$ for $r\ge2$. The indicator of $U$ is the polynomial
+$1-(y^r+y-x^{r+1})^{r-1}$ of degree $q-1$, because the expression
+in parentheses takes values in $\F_r$. Every polynomial of total
+degree less than $2(q-1)$ sums to zero over $\F_q^2$, by summing its
+monomials separately in $x$ and $y$. Hence $U$ has the stated moment
+vanishing for $D=q-1$. For all sufficiently large $r$, both numerical
+hypotheses of the theorem hold with $q$ in place of $p$.
+
+\section{The holes in an injective projection}\label{sec:holes}
+
+For $v\in B_A$ the quotient map $\rho_v:G\to G/\langle v\rangle$ is
+injective on $S$, since $v\notin D(S)$. The quotient is an affine
+plane with its dual naturally identified with $v^\perp$. Write
+$V_v=\rho_v(S)$ for the occupied points and $U_v$ for their complement.
+Both sets annihilate every polynomial of degree less than $d_S$.
+Indeed, such a polynomial on the quotient pulls back to a polynomial of
+the same or lower degree on $G$, so its sum on $V_v$ vanishes by
+\eqref{eq:mixed} and injectivity. Its sum on the entire quotient also
+vanishes, by the power sums in two coordinates. Subtracting gives the
+assertion for $U_v$.
+
+Suppose that for each $v\in B_A$, one of $U_v,V_v$ is a union of full
+parallel lines. Its complement then consists of the remaining lines
+of that parallel class. In particular $V_v$ consists of $k$ lines.
+The profile for their common normal has $k$ entries $p$ and all other
+entries zero. For any other normal in the quotient each line of that
+normal meets the $k$ occupied lines once each, so its profile is
+uniform. The quotient normals give precisely the pencil $K_v$, with the
+same counts for $S$. Each projective normal $u$ belongs to one of these
+pencils, since $B_A$ meets $\PP(u^\perp)$. It follows that every profile
+of $S$ is uniform or has entries in $\{0,p\}$, in contradiction to
+\eqref{eq:pencilcongruence}.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Suppose $g\le p/9$. Lemma~\ref{lem:variance} gives $d_S>7p/8$.
+In each of the preceding projections the number of holes is exactly
+$|U_v|=p^2-N=gp\le p^2/9$. Theorem~\ref{thm:inverse}(i), with
+$D=d_S$, makes every $U_v$ a union of full parallel lines. The pencil
+contradiction above proves $g>p/9$. The claim about all cardinalities
+follows from the boundary reduction in Section~\ref{sec:geometry}.
+\end{proof}
+
+\section{Cyclotomic valuations and small cardinalities}\label{sec:arithmetic}
+
+The first nonzero moment also measures divisibility of individual
+Fourier coefficients. Let $\pi=1-\zeta$ and normalize the valuation of
+$\mathbb Q(\zeta)$ at $\pi$ by $v_\pi(\pi)=1$. The residue field is
+$\F_p$ and $v_\pi(p)=p-1$, since
+$p=\prod_{c=1}^{p-1}(1-\zeta^c)$ and $(1-\zeta^c)/(1-\zeta)$
+reduces to $c$. Write $m=(p-1)/2$ and let $\chi$ denote the quadratic
+character with $\chi(0)=0$.
+
+\begin{theorem}[Local valuations and the first moment degree]\label{thm:local}
+Let $p$ be odd and let $S$ be either member of a spectral pair in
+$\F_p^3$ of size $kp$, $2\le k<p$. For a nonuniform projective normal
+$u$, write $n_t=n_{S,u}(t)$. Let $j$ be the first index $1\le j\le p-2$
+with $\sum_t n_t t^j\ne0$ in $\F_p$, and put $j=p-1$ if all those
+moments vanish. Then
+\[
+\begin{gathered}
+ v_\pi(\widehat{\one_S}(u))=j,\qquad
+ |\{t:n_t\ne k\}|\ge j+1,\\
+ e_S(u)\ge \max\left\{2j,\frac{p-1}{p}p^{2j/(p-1)}\right\}.
+\end{gathered}
+\]
+The value $j=p-1$ occurs exactly for profiles in $\{0,p\}$. If $j>m$,
+the numbers $b_t=p^{-1}\sum_x(n_x-k)\chi(t-x)$ are integers and
+\[
+                  e_S(u)=p\sum_t b_t^2\ \ge\ 2p(j-m).
+\]
+For every such pair $d_S\le p/2+2\sqrt{2kp}$. Along any sequence of
+primes tending to infinity with $k=o(p)$,
+\[
+                    d_S\le (p-1)/2+(1+o(1))k .
+\]
+If $k=2$, then $d_S\le(p+1)/2$ for every prime $p\ge577$.
+\end{theorem}
+
+\paragraph{The valuation and the support bound.}
+Represent each $t$ by an integer between $0$ and $p-1$ and expand
+\[
+      \widehat{\one_S}(u)=\sum_{\ell=0}^{p-1}(-\pi)^\ell
+                                  \sum_t n_t\binom{t}{\ell}.
+\]
+For $j\le p-2$ the inner coefficients at $\ell<j$ vanish modulo $p$,
+whereas the one at $\ell=j$ is nonzero modulo $p$ by its leading term
+$t^j/j!$. The earlier terms have valuation at least $p-1>j$, and
+all later ones have valuation greater than $j$. Thus the valuation is
+exactly $j$. If all moments through $p-2$ vanish, the interpolation
+in Lemma~\ref{lem:momentdegree} gives a $\{0,p\}$ profile, since
+$u\in B_S$. Dividing its coefficient by $p$ yields a sum of $k$
+roots of unity, a unit at $\pi$. Hence its valuation is $p-1$.
+Uniform normals have Fourier coefficient zero.
+
+Set $a_t=n_t-k$. Modulo $p$ the vector $a$ annihilates the monomials
+$1,T,\ldots,T^{j-1}$, also when $j=p-1$. The indices with $a_t\ne0$
+remain nonzero after reduction, since $-p<a_t<p$. Any $j$ columns of
+the moment matrix $(t^i)_{0\le i<j,\ t\in\F_p}$ are independent by
+Vandermonde. This is the Reed--Solomon support bound
+$|\supp a|\ge j+1$. For the norm bound, the nonzero algebraic integer
+$\widehat{\one_S}(u)$ has absolute norm at least $p^j$, by its
+divisibility by $\pi^j$ and $|\operatorname{Norm}(\pi)|=p$.
+Its conjugates are $\widehat{\one_S}(cu)$ for $c\ne0$. Their squared
+moduli sum to $p e_S(u)$ by one-dimensional Parseval. The
+arithmetic--geometric mean inequality gives
+$e_S(u)\ge(p-1)p^{2j/(p-1)}/p$.
+
+\paragraph{Two integer energy bounds.}
+For any nonzero integer vector $a$ indexed by $\F_p$ with sum zero,
+split its positive and negative parts into two multisets of indices,
+each of cardinality $l$. If the moments of $a$ of degrees less than
+$j$ vanish modulo $p$, where $j\le p-1$, then $l\ge j$. Otherwise
+their first $l$ power sums agree and Newton's identities apply, since
+$l<p$. The two monic polynomials having the respective multisets as
+roots are equal, contrary to their disjoint nonempty supports. Thus
+$\sum_t a_t^2\ge\sum_t|a_t|=2l\ge2j$, giving the first integer
+bound for the centered profile. For example, first local moments of
+indices $3$ and $4$ require supports of at least $4$ and $5$ entries
+and energies of at least $6$ and $8$, respectively.
+
+When $j>m$, Euler's criterion gives $\chi(t-x)=(t-x)^m$ in $\F_p$.
+Consequently $\sum_x a_x\chi(t-x)$ is divisible by $p$ and $b$ in
+Theorem~\ref{thm:local} is integral. It has sum zero. Let
+$\gamma=\sum_x\chi(x)\zeta^x=\sum_x\zeta^{x^2}$. The change of
+variables $(x,y)\mapsto(x-y,x+y)$ gives
+$\gamma\bar\gamma=\sum_{x,y}\zeta^{x^2-y^2}=p$.
+Also $\bar\gamma=\chi(-1)\gamma$ and
+$\sum_x\chi(x)\zeta^{cx}=\chi(c)\gamma$ for $c\ne0$. Thus
+$v_\pi(\gamma)=m$ and $\gamma^2=\chi(-1)p$.
+
+In one-dimensional Fourier notation,
+$\widehat b(c)=\widehat a(c)\chi(c)\gamma/p$ for $c\ne0$.
+Parseval gives $\sum a_t^2=p\sum b_t^2$ and
+$v_\pi(\widehat b(1))=j-m$. Every moment of $b$ of degree less
+than $j-m$ vanishes modulo $p$. Indeed, a first nonzero moment in
+that range would, by the same binomial expansion, force the valuation
+of $\widehat b(1)$ to equal its index. Applying the multiset argument
+to $b$ proves $\sum b_t^2\ge2(j-m)$. We will also use the inversion
+identity
+\begin{equation}\label{eq:invert}
+                         a_t=\chi(-1)\sum_x b_x\chi(t-x),
+\end{equation}
+which follows from the Fourier multipliers above and the zero sums.
+
+\paragraph{Excluding large moment degrees when $k$ is small.}
+For $v\in B_A$ the occupied set $V_v$ of Section~\ref{sec:holes}
+has size $kp$ and moment vanishing below $d_S$. If
+$d_S>p/2+2\sqrt{2kp}$, Theorem~\ref{thm:inverse}(ii) makes every
+occupied projection a union of full parallel lines, giving the same
+pencil contradiction as before. This proves the first bound on $d_S$
+and excludes degrees near $p$ when $k=o(p)$. In that range
+Lemma~\ref{lem:momentdegree} gives
+$|B_S|\ge Q-pd_S\ge(1/2-o(1))p^2$. At every nonuniform normal the
+valuation index is at least $d_S$. For $d_S>m$, summing the second
+integer bound and using \eqref{eq:incidence} therefore yields
+\begin{equation}\label{eq:smallk}
+                 d_S-m\le\frac{k(p^2-k)}{2|B_S|}
+                                  \le(1+o(1))k .
+\end{equation}
+The same upper bound is immediate when $d_S\le m$.
+
+\paragraph{Four quadratic-character signs.}
+Suppose $k=2$, $p\ge577$, and $d_S\ge m+2$. The occupied-projection
+bound gives $d_S\le p/2+4\sqrt p$. Since $\sqrt p\ge24$,
+$|B_S|\ge Q-pd_S>p^2/3$. On $B_S$ the mean of
+$\sum b_t^2=e_S(u)/p$ is therefore $2(p^2-2)/|B_S|<6$.
+This squared norm is an even integer because $\sum b_t=0$.
+For some direction it is thus at most four,
+while the positive mass of $b$ is at least $j-m\ge2$.
+Equality in $\sum b_t^2\ge\sum|b_t|$ forces precisely two $+1$
+and two $-1$ entries at four distinct indices $x_1,\ldots,x_4$.
+
+For four distinct shifts in $\F_p$, each prescribed vector
+$(\epsilon_1,\ldots,\epsilon_4)\in\{1,-1\}^4$ occurs as
+$(\chi(t-x_i))_{i=1}^4$ for $p$ sufficiently large, uniformly in
+the shifts. To see this, sum $2^{-4}\prod_i(1+\epsilon_i\chi(t-x_i))$
+over $t$ outside the four shifts. A singleton character sum is zero,
+and for two distinct shifts the full sum of their product is $-1$,
+by the substitution $z=(t-x_i)/(t-x_j)$. For a squarefree cubic
+$f$, $\sum_t\chi(f(t))$ is the deviation of the point count of the
+elliptic curve $y^2=f(t)$ from $p+1$, of absolute value at most
+$2\sqrt p$ by Hasse's bound \cite[Ch.~V, Theorem~1.1]{Silverman}.
+For the four-factor product, substitute $t=x_4+1/z$ away from $t=x_4$.
+The factor $z^{-4}$ is a square, leaving the squarefree cubic
+$\prod_{i<4}(1+(x_4-x_i)z)$ summed over $z\ne0$. Its sum has
+absolute value at most $2\sqrt p+1$. Each of the four omitted shifts
+contributes at most $8$ to the unnormalized product. Thus the number
+$N_\epsilon$ of occurrences satisfies
+\[
+            16N_\epsilon\ge p-6-8\sqrt p-(2\sqrt p+1)-32
+                              =p-10\sqrt p-39>0
+                              \qquad(p>169).
+\]
+
+Choose $\epsilon_i=-\chi(-1)b_{x_i}$ at the four support points of
+$b$. Equation~\eqref{eq:invert} would give $n_t=2-4<0$ at an
+occurrence of these signs. This contradiction proves the last assertion
+of Theorem~\ref{thm:local}.
+
+For completeness, the genus-one estimate used here follows from the
+degree parallelogram. On $E\times E$, the divisor of $x(P)-x(Q)$ is
+the diagonal plus the antidiagonal minus twice each coordinate axis
+through the origin. Indeed, $x$ identifies a general point with its
+negative and has a double pole at the origin. For nonzero endomorphisms
+$\alpha,\beta$, pull this divisor back along
+$P\mapsto(\alpha P,\beta P+T)$ with $T$ general. Its degree is zero,
+giving
+\[
+  \deg(\alpha+\beta)+\deg(\alpha-\beta)=2\deg\alpha+2\deg\beta .
+\]
+A constant summand misses the translated origin for general $T$ and
+has degree zero. If either endomorphism is zero the identity is
+immediate. For Frobenius $\phi$, the identity $x\circ\phi=x^p$ gives
+$\deg\phi=p$. Also $1-\phi$ is separable, with kernel $E(\F_p)$.
+Applying the parallelogram along the integer multiples of $1$ and
+$\phi$ gives
+$\deg(a-b\phi)=a^2-(p+1-|E(\F_p)|)ab+pb^2$. Nonnegativity for all
+integers $a,b$ yields $\bigl|p+1-\#E(\F_p)\bigr|\le2\sqrt p$.
+
+\paragraph{An arithmetic restriction on $k$.}
+There is a separate necessary condition on odd cardinality multipliers.
+For the character matrix $H$ of the pair,
+$\det H\,\overline{\det H}=N^N$. Conjugation preserves $v_\pi$, so
+$v_\pi(\det H)=N(p-1)/2$. Therefore $\alpha=\det H/\gamma^N$ is a
+local unit and $\alpha\bar\alpha=k^N$. Conjugation acts trivially
+on the residue field $\F_p$. Reduction gives that $k^N$ is a square
+in $\F_p^\times$. When $k$ is odd, $N=kp$ is odd, and $k$ itself
+must be a square modulo $p$.
+
+\section{Examples and the remaining cardinalities}\label{sec:examples}
+
+\paragraph{Two conics in three dimensions.}
+A cap is a set with at most two points on any affine line. For
+$c\in\F_p^\times$ and odd $p$ put
+\[
+ A_c=\{(x,x^2,0):x\in\F_p\}
+             \ \cup\ \{(x,cx^2,1):x\in\F_p\}.
+\]
+Each layer is a parabola. A line crossing layers contains at most one
+point from each, so $A_c$ is a $2p$-point cap. Each nonhorizontal
+plane meets the two layers in at most four points altogether, giving
+the plane cap for $p\ge5$. The chords within layers give the $p$
+directions $(1,s,0)$. Normalize a cross-layer chord to have third
+coordinate one and fix its first coordinate $a$. The possible second
+coordinates are $c(x+a)^2-x^2$. For $c\ne1$ this quadratic takes
+exactly $(p+1)/2$ values. For $c=1$ it takes $p$ values if $a\ne0$
+and one if $a=0$. Consequently
+\[
+             |D(A_c)|=\begin{cases}
+                p(p+1)/2+p,&c\ne1,\\
+                p^2+1,&c=1.
+             \end{cases}
+\]
+In particular the line and plane caps alone allow direction density
+tending to $1/2$.
+
+These sets admit no spectrum. Indeed, write a putative spectrum in
+coordinates $(r,s,t)$. The vertical normal is nonuniform for $A_c$,
+so no two spectrum points with the same $s$ can have the same $r$.
+Each $s$-fiber has at most $p$ points. To accommodate $2p$ points,
+at least two fibers must each have two or more points. For a
+difference $(R,S,T)$ between two distinct fibers, $S\ne0$ and
+orthogonality on $A_c$, after completing the square, requires
+\[
+ \gamma\chi(S)\zeta^{-R^2/(4S)}
+       +\gamma\chi(cS)\zeta^{T-R^2/(4cS)}=0 .
+\]
+As $p$ is odd, two $p$th roots cannot be negatives of one another.
+Thus $\chi(c)=-1$ and $T=(c^{-1}-1)R^2/(4S)$. In particular $c\ne1$.
+Take two points in each of the two fibers and consider all four
+cross differences. The alternating sum of the four $T$'s around this
+rectangle is zero. The alternating sum of the four $R^2$'s is,
+up to sign, twice the product of the two nonzero within-fiber
+$r$-differences. As $S$ is fixed, the required equality cannot hold.
+
+\paragraph{A spectral pair in four dimensions.}
+Ferguson and Sothanaphan \cite{FergusonSothanaphan} constructed
+nontiling spectral sets of cardinality $2p$ in $\F_p^4$ for every
+odd prime. The following coordinates exhibit the two families of
+quadratic phases in that construction. Choose a nonsquare $\nu$ and
+write $a=(1-\nu^{-1})/4$, $b=(\nu-1)/4$. Let
+\[
+\begin{aligned}
+ S_4={}&\{(x,0,x^2,0):x\in\F_p\}
+             \ \cup\ \{(0,x,\nu x^2,1):x\in\F_p\},\\
+ A_4={}&\{(y,y,0,ay^2):y\in\F_p\}
+             \ \cup\ \{(y,\nu y,1,by^2):y\in\F_p\}.
+\end{aligned}
+\]
+Within either family of $A_4$, a nonzero row difference induces a
+nonconstant affine function on each layer of $S_4$, hence gives every
+residue twice. A difference from the first family at $y$ to the second
+at $z$ induces the two polynomials
+\[
+         x^2+(z-y)x,\qquad
+         \nu x^2+(\nu z-y)x+bz^2-ay^2 .
+\]
+Their values at their respective vertices agree, since
+\[
+             bz^2-ay^2-\frac{(\nu z-y)^2}{4\nu}
+                     =-\frac{(z-y)^2}{4}.
+\]
+Their leading coefficients have opposite quadratic characters. The
+common vertex value occurs once in each layer, and each other value
+occurs twice across the two layers. All distinct rows are orthogonal,
+so $(S_4,A_4)$ is a spectral pair. Its cardinality $2p$ does not
+divide $p^4$.
+
+Two features of the three-dimensional proof are visible here. In
+$\PP^3(\F_p)$ distinct projective hyperplanes intersect in a line,
+so their polarity incidence matrix satisfies
+$L_4^2=p^2I+(p+1)J$. Also, projecting $\F_p^4$ along one missing
+direction gives a three-dimensional quotient with $p^3-kp$ holes.
+The variance identity \eqref{eq:variance} and the planar
+classification in Section~\ref{sec:holes} use the dimension of
+$\F_p^3$ at different stages.
+
+\paragraph{The unresolved range.}
+For an arbitrary odd prime the necessary numerical conditions proved
+here leave the multipliers
+\[
+  2\le k<p-\max\left\{\frac p9,\frac{p-1}{\sqrt p}\right\},
+  \qquad k\ \text{even or a square modulo }p .
+\]
+Existence within this range would disprove the three-dimensional
+conjecture. Even for $k=2$, general nonexistence for all large primes
+remains open. The degree bound in Theorem~\ref{thm:local} restricts
+the polynomial containing the partner's difference directions. The
+two-conic example shows that controlling these directions by the cap
+conditions alone allows a limiting density of one half.
+
+\paragraph{Finite checks.}
+The accompanying Python verifier compares plane counts with ordered
+difference counts, computes cyclotomic valuations independently of
+the moment formula, and checks both the conic counts and the
+four-dimensional spectral pairs at small primes. Further examples test
+the planar moment condition for two parallel lines at $p=83$ and
+quadratic-character sign patterns at $p=1009$. The proofs of the
+three theorems apply uniformly in $p$.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+
+\bibitem{Aten}
+C. Aten, B. Ayachi, E. Bau, D. FitzPatrick, A. Iosevich, H. Liu,
+A. Lott, I. MacKinnon, S. Maimon, S. Nan, J. Pakianathan, G. Petridis,
+C. Rojas Mena, A. Sheikh, T. Tribone, J. Weill, and C. Yu,
+\href{https://doi.org/10.1016/j.jfa.2016.10.018}{Tiling sets and spectral sets
+over finite fields}, \emph{J. Funct. Anal.} \textbf{273} (2017),
+no.~8, 2547--2577.
+
+\bibitem{Birklbauer}
+P. Birklbauer,
+\href{https://doi.org/10.1080/10586458.2019.1636427}{The Fuglede
+conjecture holds in $\Z_5^3$}, \emph{Exp. Math.} \textbf{31} (2022),
+no.~2, 456--460.
+
+\bibitem{Blokhuis}
+A. Blokhuis, \href{https://doi.org/10.1007/BF01305953}{On the size of
+a blocking set in $\mathrm{PG}(2,p)$}, \emph{Combinatorica}
+\textbf{14} (1994), no.~1, 111--114.
+
+\bibitem{Fallon}
+T. Fallon, A. Mayeli, and D. Villano,
+\href{https://arxiv.org/abs/1902.02936}{The Fuglede conjecture holds
+in $\F_p^3$ for $p=5,7$}, arXiv:1902.02936 (2019),
+\href{https://doi.org/10.1090/proc/14750}{\emph{Proc. Amer. Math. Soc.},
+published online}.
+
+\bibitem{FergusonIosevich}
+S. J. Ferguson and J. Iosevich,
+\href{https://arxiv.org/abs/2610.30712}{Fuglede's conjecture holds in
+$\F_p^d$ for $p=2,\,d=8$ and $p=11,\,d=3$}, arXiv:2610.30712 (2026).
+
+\bibitem{FergusonSothanaphan}
+S. J. Ferguson and N. Sothanaphan,
+\href{https://doi.org/10.1016/j.disc.2019.04.026}{Fuglede's conjecture
+fails in 4 dimensions over odd prime fields}, \emph{Discrete Math.}
+\textbf{343} (2020), no.~1, Paper No.~111507.
+
+\bibitem{Fuglede}
+B. Fuglede,
+\href{https://doi.org/10.1016/0022-1236(74)90072-X}{Commuting
+self-adjoint partial differential operators and a group theoretic
+problem}, \emph{J. Funct. Anal.} \textbf{16} (1974), no.~1, 101--121.
+
+\bibitem{IMP}
+A. Iosevich, A. Mayeli, and J. Pakianathan,
+\href{https://doi.org/10.2140/apde.2017.10.757}{The Fuglede conjecture
+holds in $\Z_p\times\Z_p$}, \emph{Anal. PDE} \textbf{10} (2017),
+no.~4, 757--764.
+
+\bibitem{KissSomlai}
+G. Kiss and G. Somlai,
+\href{https://doi.org/10.1007/s10623-024-01404-y}{Special directions
+on the finite affine plane}, \emph{Des. Codes Cryptogr.} \textbf{92}
+(2024), no.~9, 2587--2597.
+
+\bibitem{Malikiosis}
+R. D. Malikiosis,
+\href{https://doi.org/10.1007/s43670-023-00078-2}{A linear programming
+approach to Fuglede's conjecture in $\Z_p^3$},
+\emph{Sampl. Theory Signal Process. Data Anal.} \textbf{22} (2024),
+no.~1, Paper No.~3.
+
+\bibitem{Silverman}
+J. H. Silverman,
+\href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic
+of Elliptic Curves}}, second ed., Graduate Texts in Mathematics,
+vol.~106, Springer, New York, 2009.
+
+\bibitem{StohrVoloch}
+K.-O. St\"ohr and J. F. Voloch,
+\href{https://doi.org/10.1112/plms/s3-52.1.1}{Weierstrass points and
+curves over finite fields}, \emph{Proc. London Math. Soc.} (3)
+\textbf{52} (1986), no.~1, 1--19.
+
+\bibitem{Tao}
+T. Tao, \href{https://doi.org/10.4310/MRL.2004.v11.n2.a8}{Fuglede's
+conjecture is false in 5 and higher dimensions}, \emph{Math. Res.
+Lett.} \textbf{11} (2004), no.~2--3, 251--258.
+
+\end{thebibliography}
+\endgroup
+\end{document}

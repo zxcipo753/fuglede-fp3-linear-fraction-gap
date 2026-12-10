@@ -1,0 +1,32 @@
+{
+  "title": "A Linear-Fraction Cardinality Gap for Spectral Sets in 𝔽ₚ³",
+  "description": "<p>Let p be an odd prime. A spectral subset of the three-dimensional vector space over the field of p elements with cardinality kp, where 2 ≤ k &lt; p, must satisfy p − k &gt; p/9. The proof passes to the missing points of injective planar projections. A moment theorem identifies sufficiently small planar sets with sufficiently many vanishing polynomial moments as unions of parallel lines. Cyclotomic valuations and quadratic-character convolutions also bound the first nonzero moment degree for small k. A pair of plane conics shows the limitation of lower bounds based only on directions determined by a cap.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "publication_date": "2026-12-10",
+  "keywords": [
+    "spectral sets",
+    "finite fields",
+    "Fuglede conjecture",
+    "finite geometry",
+    "polynomial moments"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/fuglede-fp3-linear-fraction-gap/releases/tag/v1.0.0",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
