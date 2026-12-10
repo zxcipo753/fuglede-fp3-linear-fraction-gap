@@ -1,2 +1,3 @@
-970b64669af1f9182db1e1b5227d84c9c69d99206b51daa0bedb465bcab262c1  fuglede-fp3-linear-fraction-gap-v1.0.0.tar.gz
-0f7a748b2cb2ac0a00959790f4f0af949a16086e64d2ad43eb69ff3a68fe0361  fuglede_fp3_linear_fraction_gap.pdf
+4051902c1ebbd414477a584c2e98d8c91b88dcc018bfcad4b3c48bbd9f981f8a  fuglede_fp3_linear_fraction_gap.pdf
+1e214797c0a78c8a0b515f7f0849a14194061ced643a56e25c94e7533c5fa0a9  fuglede-fp3-linear-fraction-gap-v2.0.0.tar.gz
+cdc780864850a056cd435c160f71df41b751eedff9b2221467d5acbd38c4ba95  verify.py

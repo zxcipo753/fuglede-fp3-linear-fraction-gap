@@ -1,6 +1,6 @@
 {
-  "title": "A Linear-Fraction Cardinality Gap for Spectral Sets in 𝔽ₚ³",
-  "description": "<p>Let p be an odd prime. A spectral subset of the three-dimensional vector space over the field of p elements with cardinality kp, where 2 ≤ k &lt; p, must satisfy p − k &gt; p/9. The proof passes to the missing points of injective planar projections. A moment theorem identifies sufficiently small planar sets with sufficiently many vanishing polynomial moments as unions of parallel lines. Cyclotomic valuations and quadratic-character convolutions also bound the first nonzero moment degree for small k. A pair of plane conics shows the limitation of lower bounds based only on directions determined by a cap.</p>",
+  "title": "Cardinality Gaps, Sublinear Moment Degrees, and Directions for Spectral Sets in 𝔽ₚ³",
+  "description": "<p>For every odd prime p, a spectral pair of size kp in three-dimensional space over the prime field, with 2 ≤ k &lt; p, satisfies p − k &gt; p/9. For each fixed k ≥ 2, the first nonzero moment degrees of both members are o(p), and their difference directions and uniform plane normals occupy o(p²) projective directions. Neither member can lie on a space curve of bounded degree for sufficiently large p. The proof compares secants with a second moment of parallel hyperplane sections.</p><p>At size 2p, both moment degrees are at least the ceiling of (2p)<sup>1/3</sup> and at most (p+1)/2. The upper bound improves to the floor of p/4 + 19/2 for p ≥ 479, and to the floor of p/6 + 25/2 for p ≥ 2,400,000. The sharp moment strength of a planar 2p-point set other than two full parallel lines is (p+1)/2. Containment of either member of a spectral pair in an affine quadric forces k ≤ (p−1)/2.</p><p>For all sufficiently large primes there are nonspectral 2p-point caps with O(√p) points per plane and O(p<sup>3/2</sup>) difference directions. An example at p = 1009 has 2,018 points, 305,707 directions and no uniform plane normal. The general three-dimensional spectral-to-tiling implication remains open.</p>",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -13,7 +13,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "publication_date": "2026-12-10",
+  "publication_date": "2026-12-11",
   "keywords": [
     "spectral sets",
     "finite fields",
@@ -25,8 +25,11 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/fuglede-fp3-linear-fraction-gap/releases/tag/v1.0.0",
-      "relation": "isSupplementTo"
+      "identifier": "https://github.com/zxcipo753/fuglede-fp3-linear-fraction-gap/releases/tag/v2.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
     }
-  ]
+  ],
+  "version": "2.0.0",
+  "doi": "10.5281/zenodo.25061668"
 }
