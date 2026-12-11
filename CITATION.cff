@@ -9,8 +9,8 @@ authors:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-doi: "10.5281/zenodo.25061668"
-version: "2.0.0"
+doi: "10.5281/zenodo.25077513"
+version: "3.0.0"
 date-released: "2026-12-11"
 repository-code: "https://github.com/zxcipo753/fuglede-fp3-linear-fraction-gap"
 license: CC-BY-4.0
@@ -26,6 +26,6 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  doi: "10.5281/zenodo.25061668"
+  doi: "10.5281/zenodo.25077513"
   publisher:
     name: Zenodo

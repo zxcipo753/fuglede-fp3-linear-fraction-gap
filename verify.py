@@ -11,7 +11,7 @@ from contextlib import redirect_stdout
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations, product
-from math import comb, gcd, isqrt
+from math import ceil, comb, gcd, isqrt, prod
 from pathlib import Path
 from random import Random
 
@@ -2230,6 +2230,604 @@ def geometry_controls(p):
         require(first_degree(side, p) == (p + 1) // 2)
 
 
+def five_twenty_firsts_gap_checks():
+    def gap_diff(beta):
+        alpha = Fraction(1) - beta
+        m0 = alpha * beta
+        b = Fraction(1, 2) + 2 * beta
+        u = (Fraction(1) - b) * (2 * b - Fraction(1))
+        a_val = alpha - m0 * (Fraction(1) + b)
+        require(u > 0 and a_val > 0 and m0 > u, "asymptotic positivity")
+        return 4 * u * a_val - (m0 - u) ** 2, m0, u, a_val
+
+    d241, m0_241, u_241, a_241 = gap_diff(Fraction(241, 1000))
+    d242, _, _, _ = gap_diff(Fraction(242, 1000))
+    require(m0_241 == Fraction(182919, 1000000), "M0(0.241)")
+    require(u_241 == Fraction(17352, 1000000), "u(0.241)")
+    require(a_241 == Fraction(396454542, 1000000000), "A(0.241)")
+    require(d241 > 0 and d242 < 0, "asymptotic root bracket (0.241, 0.242)")
+    for num in range(167, 242):
+        val, _, _, _ = gap_diff(Fraction(num, 1000))
+        require(val > 0, "asymptotic monotonicity")
+
+    # Domain check 2*floor(5p/21) + 1 <= (p-1)/2 for all odd primes 19 <= p <= 100 (algebraic for p >= 63).
+    for p in range(19, 101, 2):
+        if is_prime(p):
+            g_max = (5 * p) // 21
+            require(2 * g_max + 1 <= (p - 1) // 2, "planar rigidity domain")
+
+    # Self-contained finite closures for p = 13 (g <= 3) and p = 17 (g <= 4).
+    for p in (13, 17):
+        for g in range(1, (5 * p) // 21 + 1):
+            k = p - g
+            d_lo = k + 1
+            d_hi = p - 1 - ceil(p / (2 * g + 1))
+            if d_lo <= d_hi:
+                require((p, g, d_lo, d_hi) == (17, 4, 14, 14), "only p=17, g=4 survives")
+                n_val = k * p
+                m_eng = n_val * g
+                t_eng = n_val * (p * p - k)
+                q_val = p * p + p + 1
+                ell = 2 * p * (14 - (p - 1) // 2)
+                r_val = (p - 14) * ell
+                u0 = m_eng - r_val
+                v_ub = u0 * t_eng + r_val * 14 * m_eng
+                d_lb = Fraction(
+                    p * q_val * (n_val * (n_val - 1)) ** 2,
+                    p * (n_val * (n_val - 1)) ** 2 + q_val * v_ub - t_eng * t_eng,
+                )
+                require(d_lb > 14 * p + 1, "p=17, k=13 charging contradiction")
+
+    # Symbolic degree-3 numerator identity for A_X_lb(p) - (0.403 - 0.18/p) over 9261000*p*(p^2+p+1).
+    for p in (17, 18, 19, 20):
+        q_val = p * p + p + 1
+        a0_lb = Fraction(16, 21) * (1 - Fraction(16, 21 * p)) * (1 - Fraction(1, q_val))
+        y_ub = Fraction(41, 42) - Fraction(5, 2 * p)
+        s_ub = Fraction(p + 1, q_val) * (p * y_ub)
+        ax_lb = a0_lb - Fraction(80, 441) * (1 + s_ub)
+        rhs_a = Fraction(403, 1000) - Fraction(18, 100 * p)
+        t_shift = p - 17
+        num_shifted = (
+            3817 * t_shift ** 3
+            + 689464 * t_shift ** 2
+            + 15211234 * t_shift
+            + 79755783
+        )
+        require(ax_lb - rhs_a == Fraction(num_shifted, 9261000 * p * q_val), "A_X shifted cubic")
+        u_val = (1 + Fraction(1, p) - y_ub) * (2 * y_ub - 1 + Fraction(1, p))
+        require(
+            u_val == Fraction(10, 441) + (Fraction(68, 21) - Fraction(14, p)) / p,
+            "u_X identity",
+        )
+        require(ax_lb / Fraction(80, 441) >= 2, "A_X / M0 >= 2")
+
+    # Three-interval rational quadratic verification for 0 <= z <= 1/sqrt(17).
+    c_val = Fraction(226, 10000)
+    require(Fraction(10, 441) > c_val, "10/441 > 0.0226")
+    require(Fraction(1, 4) - 4 * Fraction(482, 100) * Fraction(452, 10000) < 0, "2*u_X >= z/2")
+    const_term = c_val * Fraction(403, 1000) - (Fraction(182, 1000) - c_val) ** 2 / 4
+    lin_term = -c_val - (Fraction(182, 1000) - c_val) / 2
+    require(const_term > Fraction(275, 100000), "constant lower bound")
+    require(lin_term == Fraction(-1023, 10000), "linear term")
+    require(Fraction(1, 17) < Fraction(243, 1000) ** 2, "1/sqrt(17) < 0.243")
+    rows = (
+        (Fraction(0), Fraction(10, 100), Fraction(309, 100), Fraction(105, 100)),
+        (Fraction(10, 100), Fraction(175, 1000), Fraction(280, 100), Fraction(77, 100)),
+        (Fraction(175, 1000), Fraction(243, 1000), Fraction(241, 100), Fraction(50, 100)),
+    )
+    for z_lo, z_hi, v_val, b_val in rows:
+        require(Fraction(68, 21) - 14 * z_hi * z_hi >= v_val, "v lower bound")
+        coeff_z2 = (
+            (Fraction(403, 1000) + (Fraction(182, 1000) - c_val) / 2) * v_val
+            - Fraction(18, 100) * c_val
+            - Fraction(1, 4)
+        )
+        coeff_z2_min = (
+            coeff_z2
+            - (v_val / 2) * z_hi
+            - (Fraction(18, 100) * v_val + v_val * v_val / 4) * z_hi * z_hi
+        )
+        require(coeff_z2_min >= b_val, "B lower bound")
+        z_vert = Fraction(1023, 20000) / b_val
+        if z_lo <= z_vert <= z_hi:
+            q_min = b_val * z_vert * z_vert - Fraction(1023, 10000) * z_vert + Fraction(275, 100000)
+        else:
+            q_min = min(
+                b_val * z_lo * z_lo - Fraction(1023, 10000) * z_lo + Fraction(275, 100000),
+                b_val * z_hi * z_hi - Fraction(1023, 10000) * z_hi + Fraction(275, 100000),
+            )
+        require(q_min > 0, "interval quadratic positivity")
+    print("gap_5_21_and_0241 ok")
+
+
+def exact_poly_energies_mod13(k, max_deg):
+    p = 13
+    n_val = k * p
+    delta_lift = p * (p - 2 * k)
+    seen = set()
+    for deg in range(1, max_deg + 1):
+        powers = {pow(x, deg, p) for x in range(1, p)}
+        rem_set = set(range(1, p))
+        reps = []
+        while rem_set:
+            rep = min(rem_set)
+            reps.append(rep)
+            for pw in powers:
+                rem_set.discard((rep * pw) % p)
+        free_degs = list(range(deg - 1)) if deg >= 2 else [0]
+        for a_lead in reps:
+            for low_coeffs in product(range(p), repeat=len(free_degs)):
+                zcnt = 0
+                total = 0
+                e_base = 0
+                for t in range(p):
+                    val = a_lead * pow(t, deg, p)
+                    for idx_c, d_c in enumerate(free_degs):
+                        val += low_coeffs[idx_c] * pow(t, d_c, p)
+                    val %= p
+                    if val == 0:
+                        zcnt += 1
+                    total += val
+                    diff = val - k
+                    e_base += diff * diff
+                rem = n_val - total
+                if rem >= 0 and rem % p == 0:
+                    lifts = rem // p
+                    if lifts <= zcnt:
+                        seen.add(e_base + lifts * delta_lift)
+    return sorted(seen)
+
+
+def p13_size_104_check():
+    p, k, g, q_val = 13, 8, 5, 183
+    n_val = k * p
+    m_eng = n_val * g
+    t_eng = n_val * (p * p - k)
+
+    def d_lb(v_val):
+        return Fraction(
+            p * q_val * (n_val * (n_val - 1)) ** 2,
+            p * (n_val * (n_val - 1)) ** 2 + q_val * v_val - t_eng * t_eng,
+        )
+
+    require(d_lb(m_eng * t_eng) > 97, "k=8 V0")
+    require(d_lb(260 * t_eng + 260 * 10 * m_eng) > 118, "k=8 V1")
+    require(d_lb(208 * t_eng + 312 * 10 * m_eng) > 127, "k=8 V2")
+    require(1 + 14 * 9 == 127, "deg-10 line-free zeros")
+    for t_lines in range(1, 10):
+        require(13 * t_lines + 2 + 14 * (9 - t_lines) <= 127, "deg-10 mixed zeros")
+    for s_conc in range(2, 10):
+        require(131 - (10 - s_conc) * (s_conc - 1) <= 123, "deg-10 concurrency")
+    require(13 * 5 < n_val, "k=8 projection contradiction")
+    print("p13_size_104 ok")
+
+
+def p13_size_78_checks():
+    p, k, g, q_val = 13, 6, 7, 183
+    n_val = k * p
+    m_eng = n_val * g
+    t_eng = n_val * (p * p - k)
+
+    require(exact_poly_energies_mod13(6, 2) == [104, 130, 156, 182, 208, 234, 260], "k=6 d=10")
+    require(
+        exact_poly_energies_mod13(6, 3) == [78, 104, 130, 156, 182, 208, 234, 260, 286, 312],
+        "k=6 d=9",
+    )
+    require(
+        exact_poly_energies_mod13(6, 4)
+        == [52, 78, 104, 130, 156, 182, 208, 234, 260, 286, 312, 338],
+        "k=6 d=8",
+    )
+
+    # Quadratic pencil partitions at d=10.
+    qr_set = {pow(x, 2, p) for x in range(1, p)}
+    by_w = {}
+    for a in range(p):
+        for b in range(p):
+            for c in range(p):
+                if a == 0 and b == 0:
+                    continue
+                vals = [(a * t * t + b * t + c) % p for t in range(p)]
+                rem = n_val - sum(vals)
+                if rem >= 0 and rem % p == 0 and rem // p <= vals.count(0):
+                    en = sum((v - k) ** 2 for v in vals) + (rem // p) * p
+                    w_val = en // 26
+                    typ = "lin" if a == 0 else ("QR" if a in qr_set else "NQR")
+                    by_w.setdefault(w_val, set()).add(typ)
+    require(
+        by_w
+        == {
+            4: {"QR"},
+            5: {"NQR"},
+            6: {"NQR"},
+            7: {"QR", "lin"},
+            8: {"QR"},
+            9: {"QR", "NQR"},
+            10: {"NQR"},
+        },
+        "k=6 d=10 quadratic table",
+    )
+    ws = sorted(by_w)
+    valid_parts = []
+
+    def gen(rem, start, cur):
+        if rem == 0:
+            for types in product(*(sorted(by_w[w]) for w in cur)):
+                nq = sum(1 for tp in types if tp != "lin")
+                if nq in (1, 2, 3):
+                    continue
+                if nq == 4 and sum(1 for tp in types if tp == "NQR") % 2 == 1:
+                    continue
+                valid_parts.append(cur)
+                break
+            return
+        for idx in range(start, len(ws)):
+            if ws[idx] <= rem:
+                gen(rem - ws[idx], idx, cur + [ws[idx]])
+
+    gen(21, 0, [])
+    require(
+        sorted(valid_parts)
+        == [[4, 4, 4, 4, 5], [4, 4, 4, 9], [4, 5, 5, 7], [5, 5, 5, 6], [7, 7, 7]],
+        "k=6 d=10 valid pencil partitions",
+    )
+    require(max(max(pt) for pt in valid_parts) == 9, "k=6 d=10 max weight 9")
+    require(max(sum(w * w for w in pt) for pt in valid_parts) == 147, "k=6 d=10 max sum w^2 147")
+
+    # Exhaustive 6x6 Lagrange grids over all 14 affine orbits of 6-subsets (105 unordered pairs).
+    orbs = sorted(
+        {
+            min(
+                tuple(sorted((a * x + b) % p for x in comb_set))
+                for a in range(1, p)
+                for b in range(p)
+            )
+            for comb_set in combinations(range(p), 6)
+        }
+    )
+    require(len(orbs) == 14, "14 affine orbits of 6-subsets")
+
+    def inv_g(subset):
+        return [
+            pow(prod((x - y) % p for y in subset if y != x) % p, -1, p)
+            for x in subset
+        ]
+
+    d9_hits = 0
+    d8_hits = []
+    for idx1, i1 in enumerate(orbs):
+        ig1 = inv_g(i1)
+        extrap = []
+        for r in range(3, 6):
+            xr = i1[r]
+            row_e = []
+            for kk in range(3):
+                num = prod((xr - i1[m]) % p for m in range(3) if m != kk) % p
+                den = prod((i1[kk] - i1[m]) % p for m in range(3) if m != kk) % p
+                row_e.append((num * pow(den, -1, p)) % p)
+            extrap.append(row_e)
+
+        for idx2 in range(idx1, len(orbs)):
+            i2 = orbs[idx2]
+            ig2 = inv_g(i2)
+            for c_quad in range(p):
+                for c01 in range(p):
+                    for c11 in range(p):
+                        ok_rows = []
+                        for r in range(6):
+                            br = (c01 + c11 * i1[r]) % p
+                            g1r = ig1[r]
+                            vr = []
+                            for a_val in range(p):
+                                row = [
+                                    ((a_val + br * i2[c] + c_quad * i2[c] * i2[c]) * g1r * ig2[c])
+                                    % p
+                                    for c in range(6)
+                                ]
+                                if sum(row) == 13 and max(row) <= 6:
+                                    vr.append((a_val, row))
+                            if not vr:
+                                ok_rows = None
+                                break
+                            ok_rows.append(vr)
+                        if ok_rows is None:
+                            continue
+                        d3, d4, d5 = dict(ok_rows[3]), dict(ok_rows[4]), dict(ok_rows[5])
+                        for a0, r0 in ok_rows[0]:
+                            for a1, r1 in ok_rows[1]:
+                                for a2, r2 in ok_rows[2]:
+                                    a3 = (
+                                        extrap[0][0] * a0 + extrap[0][1] * a1 + extrap[0][2] * a2
+                                    ) % p
+                                    if a3 not in d3:
+                                        continue
+                                    a4 = (
+                                        extrap[1][0] * a0 + extrap[1][1] * a1 + extrap[1][2] * a2
+                                    ) % p
+                                    if a4 not in d4:
+                                        continue
+                                    a5 = (
+                                        extrap[2][0] * a0 + extrap[2][1] * a1 + extrap[2][2] * a2
+                                    ) % p
+                                    if a5 not in d5:
+                                        continue
+                                    r3, r4, r5 = d3[a3], d4[a4], d5[a5]
+                                    if all(
+                                        r0[c] + r1[c] + r2[c] + r3[c] + r4[c] + r5[c] == 13
+                                        for c in range(6)
+                                    ):
+                                        mat = [r0, r1, r2, r3, r4, r5]
+                                        if c_quad == 0 and c11 == 0:
+                                            s01 = ((a1 - a0) * pow((i1[1] - i1[0]) % p, -1, p)) % p
+                                            s12 = ((a2 - a1) * pow((i1[2] - i1[1]) % p, -1, p)) % p
+                                            if s01 == s12:
+                                                d9_hits += 1
+                                        d8_hits.append((i1, i2, mat))
+
+    require(d9_hits == 0, "k=6 d=9 two-full-normal grids must be 0")
+    require(len(d8_hits) == 2, "k=6 d=8 two-full-normal grids must be 2")
+    for i1, i2, mat in d8_hits:
+        require(i1 == (0, 1, 2, 3, 5, 11) and i2 == (0, 1, 2, 3, 7, 9), "k=6 d=8 grid orbits")
+        max_plane = 0
+        for slope in range(1, p):
+            cnt = [0] * p
+            for r in range(6):
+                for c in range(6):
+                    cnt[(i1[r] + slope * i2[c]) % p] += mat[r][c]
+            max_plane = max(max_plane, max(cnt))
+        require(max_plane == 16 > 13, "k=6 d=8 plane cap violation")
+
+    # Closed-form contradictions for (8,8), (8,9), (9,9), (10,10).
+    for u_val in (1000, 3000, 6000):
+        v_val = u_val * 26 * 26
+        exact_d = Fraction(
+            p * q_val * (n_val * (n_val - 1)) ** 2,
+            p * (n_val * (n_val - 1)) ** 2 + q_val * v_val - t_eng * t_eng,
+        )
+        require(exact_d == Fraction(693693, u_val + 2484), "k=6 variance formula")
+    require(Fraction(693693, 6525 + 2484) == 77, "(8,8) D_lb")
+    require(6 * (Fraction(163, 7) - Fraction(16, 3)) > 183 - 77, "(8,8) kill")
+    require(ceil(Fraction(693693, 6057 + 2484)) == 82, "(8,9) D_lb")
+    require(6 * (Fraction(163, 7) - 5) > 183 - 82, "(8,9) kill")
+    require(3 * 10 * 81 + (4 * 441 - 147) == 4047 and 4 * 2484 + 4047 == 13983, "(10,10) consts")
+    for b in range(66, 184):
+        require((183 - b) * (13983 + 147 * b) < 4 * 693693, "(10,10) b bound")
+    require(Fraction(489 * 489, 65) > Fraction(147 * 65 + 4047, 4), "(10,10) CS")
+    require(108 * 9 + 36 * 144 + (5 * 441 - 225) == 8136 and 5 * 2484 + 8136 == 20556, "(9,9) consts")
+    for b in range(54, 184):
+        require((183 - b) * (20556 + 117 * b) < 5 * 693693, "(9,9) b bound")
+    require(Fraction(489 * 489, 53) > Fraction(117 * 53 + 8136, 5), "(9,9) CS")
+    print("p13_size_78 ok")
+
+
+def p13_sizes_52_and_39_checks():
+    p, q_val = 13, 183
+    for k, num, shift in ((3, 42237, -108), (4, 135252, 144)):
+        n_val = k * p
+        t_eng = n_val * (p * p - k)
+        for u_val in (500, 1500, 3000):
+            v_val = u_val * 26 * 26
+            exact_d = Fraction(
+                p * q_val * (n_val * (n_val - 1)) ** 2,
+                p * (n_val * (n_val - 1)) ** 2 + q_val * v_val - t_eng * t_eng,
+            )
+            require(exact_d == Fraction(num, u_val + shift), "k=3,4 variance formula")
+
+    # Graph Lemma degree 7 and 8 checks over F_13.
+    inv2 = pow(2, -1, p)
+    for b in range(p):
+        for c in range(p):
+            d = (-b * b * inv2) % p
+            e = (-b * c) % p
+            h = ((b * b * b - c * c) * inv2) % p
+            gvals = [
+                (
+                    pow(x, 8, p)
+                    + b * pow(x, 6, p)
+                    + c * pow(x, 5, p)
+                    + d * pow(x, 4, p)
+                    + e * pow(x, 3, p)
+                    + h * x * x
+                )
+                % p
+                for x in range(p)
+            ]
+            annihilates = all(
+                sum(pow(x, i, p) * pow(gvals[x], j, p) for x in range(p)) % p == 0
+                for i in range(5)
+                for j in range(1, 5 - i)
+            )
+            require(not annihilates, "Graph Lemma deg 8")
+    for c2 in range(1, p):
+        gvals = [(pow(x, 7, p) + c2 * x * x) % p for x in range(p)]
+        require(sum(x * pow(gvals[x], 3, p) for x in range(p)) % p != 0, "Graph Lemma deg 7")
+    require(sum(1 for x in range(p) if pow(x, 7, p) == x) == 7, "x^7 line cap")
+
+    # k=4, d=6 two-full-normal 4x4 grid check (7 orbits -> 1 grid, 0 balanced slopes).
+    orbs4 = sorted(
+        {
+            min(
+                tuple(sorted((a * x + b) % p for x in comb_set))
+                for a in range(1, p)
+                for b in range(p)
+            )
+            for comb_set in combinations(range(p), 4)
+        }
+    )
+    require(len(orbs4) == 7, "7 affine orbits of 4-subsets")
+    k4_grids = []
+    for i, i1 in enumerate(orbs4):
+        ig1 = [pow(prod((x - y) % p for y in i1 if y != x) % p, -1, p) for x in i1]
+        for j in range(i, len(orbs4)):
+            i2 = orbs4[j]
+            ig2 = [pow(prod((x - y) % p for y in i2 if y != x) % p, -1, p) for x in i2]
+            for alpha in range(1, p):
+                mat = [[(alpha * ig1[r] * ig2[c]) % p for c in range(4)] for r in range(4)]
+                if (
+                    all(v <= 4 for row in mat for v in row)
+                    and all(sum(row) == 13 for row in mat)
+                    and all(sum(mat[r][c] for r in range(4)) == 13 for c in range(4))
+                ):
+                    k4_grids.append((i1, i2, mat))
+    require(len(k4_grids) == 1, "exactly 1 rank-1 4x4 grid at k=4, d=6")
+    i1, i2, mat = k4_grids[0]
+    for slope in range(1, p):
+        cnt = [0] * p
+        for r in range(4):
+            for c in range(4):
+                cnt[(i1[r] + slope * i2[c]) % p] += mat[r][c]
+        require(sum((v - 4) ** 2 for v in cnt) > 0, "k=4 d=6 grid violates blocking")
+
+    # k=4, d=8,9 arithmetic checks.
+    w4 = Fraction(55, 3)
+    require(ceil(Fraction(135252, 1260 + 144)) == 97 and 5 * w4 - 4 > 183 - 97, "k=4 f_Y=0")
+    require(ceil(5 * w4) == 92 and 9 * 330 - 18 * 92 == 1314, "k=4 d=9 U_Y")
+    require(ceil(Fraction(135252, 1314 + 144)) == 93, "k=4 d=9 D_lb")
+    for dx in (6, 7, 8):
+        a_val = 14 - dx
+        require(a_val * w4 - (a_val - 1) * dx * Fraction(6, 18) > 183 - 93, "k=4 d=9 kill")
+    require(10 * 330 - 16 * 92 == 1828 and 183 - ceil(Fraction(135252, 1972)) == 114, "k=4 d=8")
+    for dx in (6, 7):
+        a_val = 14 - dx
+        require(a_val * w4 - (a_val - 5) * dx * Fraction(8, 18) - 4 > 114, "k=4 d=8 kill")
+    require(ceil(6 * w4 - 8 * Fraction(8, 18)) == 107, "k=4 (8,8) b_lb")
+    require(183 - ceil(Fraction(135252, 3300 - 16 * 107 + 144)) == 104 < 107, "k=4 (8,8) kill")
+
+    # k=3, d=10,9,8 spectra & exhaustive 39,600-case Type-C quartic pencil verification.
+    require(exact_poly_energies_mod13(3, 2) == [], "k=3 d=10 empty")
+    require(exact_poly_energies_mod13(3, 3) == [78], "k=3 d=9 energy 78")
+    require(exact_poly_energies_mod13(3, 4) == [52, 78, 104, 130, 156], "k=3 d=8 energies")
+    cat = {52: {a: [] for a in range(1, p)}, 78: {a: [] for a in range(1, p)}}
+    for a in range(1, p):
+        for b in range(p):
+            for c in range(p):
+                for h in range(p):
+                    vals = [(a * pow(t, 4, p) + b * t * t + c * t + h) % p for t in range(p)]
+                    if sum(vals) == 39:
+                        en = sum((v - 3) ** 2 for v in vals)
+                        if en in (52, 78):
+                            cat[en][a].append((b, c, h, tuple(vals)))
+    require(
+        sum(len(v) for v in cat[52].values()) == 15 and sum(len(v) for v in cat[78].values()) == 6,
+        "Type-C catalogue counts",
+    )
+    rem_slopes = list(range(2, p))
+    e_patterns = list(combinations(range(6), 3))
+    valid_outer = 0
+    planar_hits = 0
+    for t3, t4, t5 in combinations(rem_slopes, 3):
+        ts = [0, 1, t3, t4, t5]
+        inv_gt = [
+            pow(prod((ts[i] - ts[j]) % p for j in range(5) if j != i) % p, -1, p)
+            for i in range(5)
+        ]
+        a_base = [p - 1] + inv_gt
+        for pat in e_patterns:
+            es = [52 if i in pat else 78 for i in range(6)]
+            for lam in range(1, p):
+                a_vec = [(lam * ab) % p for ab in a_base]
+                lists = [cat[es[i]][a_vec[i]] for i in range(6)]
+                if any(not lst for lst in lists):
+                    continue
+                valid_outer += 1
+                left = {}
+                for b0, c0, h0, v0 in lists[0]:
+                    for b1, c1, h1, v1 in lists[1]:
+                        for b2, c2, h2, v2 in lists[2]:
+                            key = (
+                                (b1 + b2) % p,
+                                b2 % p,
+                                (b0 + b2) % p,
+                                (c1 + c2) % p,
+                                (c0 + c2) % p,
+                            )
+                            left.setdefault(key, []).append((h0 + h1 + h2, v0, v1, v2))
+                for b3, c3, h3, v3 in lists[3]:
+                    for b4, c4, h4, v4 in lists[4]:
+                        for b5, c5, h5, v5 in lists[5]:
+                            key = (
+                                (-(b3 + b4 + b5)) % p,
+                                (-(b3 * t3 + b4 * t4 + b5 * t5)) % p,
+                                (-(b3 * t3 * t3 + b4 * t4 * t4 + b5 * t5 * t5)) % p,
+                                (-(c3 + c4 + c5)) % p,
+                                (-(c3 * t3 + c4 * t4 + c5 * t5)) % p,
+                            )
+                            if key not in left:
+                                continue
+                            h_r = h3 + h4 + h5
+                            for h_l, v0, v1, v2 in left[key]:
+                                if h_l + h_r not in (15, 28):
+                                    continue
+                                ok = True
+                                cnt28 = 0
+                                for x in range(p):
+                                    for y in range(p):
+                                        total = (
+                                            v0[y]
+                                            + v1[x]
+                                            + v2[(x + y) % p]
+                                            + v3[(x + t3 * y) % p]
+                                            + v4[(x + t4 * y) % p]
+                                            + v5[(x + t5 * y) % p]
+                                        )
+                                        if total == 28:
+                                            cnt28 += 1
+                                        elif total != 15:
+                                            ok = False
+                                            break
+                                    if not ok:
+                                        break
+                                if ok and cnt28 == 39:
+                                    planar_hits += 1
+    require(valid_outer == 60 and planar_hits == 0, "Type-C exhaustive check")
+    print("p13_sizes_52_and_39 ok")
+
+
+def quadric_clique_and_harmonic_checks():
+    for p in (5, 7, 11, 13, 17, 19):
+        qr_set = {pow(x, 2, p) for x in range(1, p)}
+        t_set = list(range(1, (p + 1) // 2))
+        clique = [(0, 0, 0)]
+        for a in t_set:
+            clique.append((0, a, 0))
+            clique.append((a, (-a) % p, 0))
+            c = (-a) % p
+            clique.append((0, c, (-c) % p))
+        require(len(set(clique)) == (3 * p - 1) // 2, "G_+ clique size")
+        for (x1, y1, z1), (x2, y2, z2) in combinations(clique, 2):
+            disc = ((y1 - y2) ** 2 - 4 * (x1 - x2) * (z1 - z2)) % p
+            require(disc in qr_set, "G_+ clique edge")
+
+    def poly_mul(p1, p2, mod):
+        out = {}
+        for (a1, b1, c1), v1 in p1.items():
+            for (a2, b2, c2), v2 in p2.items():
+                key = (a1 + a2, b1 + b2, c1 + c2)
+                out[key] = (out.get(key, 0) + v1 * v2) % mod
+        return {k: v for k, v in out.items() if v != 0}
+
+    def box_op(poly, mod):
+        out = {}
+        for (a, b, c), v in poly.items():
+            if a >= 1 and b >= 1:
+                key = (a - 1, b - 1, c)
+                out[key] = (out.get(key, 0) + v * a * b) % mod
+            if c >= 2:
+                key = (a, b, c - 2)
+                out[key] = (out.get(key, 0) - v * c * (c - 1)) % mod
+        return {k: v for k, v in out.items() if v != 0}
+
+    for p in (5, 7, 11, 13):
+        m = (p - 1) // 2
+        q_poly = {(1, 1, 0): 4 % p, (0, 0, 2): (-1) % p}
+        for d in range(m + 1, p):
+            h_poly = {(p - 1 - d, 0, 0): 1}
+            for _ in range(d - m):
+                h_poly = poly_mul(h_poly, q_poly, p)
+            require(bool(h_poly) and not box_op(h_poly, p), "harmonic resonance")
+    print("quadric_clique_and_harmonic ok")
+
+
 def run_check(job):
     # Independent jobs return their output in input order in both interpreter modes.
     function, arguments = job
@@ -2298,6 +2896,11 @@ def main():
             constants,
             cube_energy_and_translation_tests,
             six_conic_count,
+            five_twenty_firsts_gap_checks,
+            p13_size_104_check,
+            p13_size_78_checks,
+            p13_sizes_52_and_39_checks,
+            quadric_clique_and_harmonic_checks,
         )
     )
     jobs.extend(
